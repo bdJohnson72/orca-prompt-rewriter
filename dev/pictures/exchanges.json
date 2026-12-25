@@ -1,0 +1,36 @@
+{
+  "cover": {
+    "model": "claude-sonnet-5-6",
+    "plugins": [],
+    "turns": [
+      {
+        "prompt": "rename the config option timeout to timeoutMs everywhere, old name must keep working for one release ++",
+        "reply": "NOTES\n0. ask: change: rename config option `timeout` to `timeoutMs` everywhere; old name keeps working for one release.\n0.5 orders: rename `timeout` to `timeoutMs` everywhere; holds: none.\n1. pro: separate this config option from unrelated `timeout` identifiers, and settle which name wins when both are set.\n2. raw: the config schema or loader, and every read, default, doc and example of the option.\n3. methods: repo-wide search, then a fallback from the old name where config is loaded.\n4. proof: tests showing that both `timeoutMs` and the old `timeout` take effect, plus a search accounting for every remaining `timeout`.\n\nPrompt rewrite for review, not sent yet:\n\nRename the config option `timeout` to `timeoutMs` everywhere; the old name must keep working for one release. You're done when tests show both names work (with `timeoutMs` winning if both are set) and a repo-wide search shows each remaining use of `timeout` is either the backward-compatibility path or unrelated to this option.\n\nReply ++ to send it as written, or type your own prompt."
+      }
+    ]
+  },
+  "rewrite": {
+    "model": "claude-sonnet-5-6",
+    "plugins": [],
+    "turns": [
+      {
+        "prompt": "should we move the queue to Postgres or keep Redis? I lean Postgres ++",
+        "reply": "NOTES\n0. ask: a decision (recommendation) on moving the queue to Postgres or keeping Redis; stated leaning: Postgres.\n0.5 orders: answer \"should we move the queue to Postgres or keep Redis?\"; holds: none.\n1. pro: compare against the queue's real requirements, test the Postgres leaning against the strongest case for Redis, and price the migration.\n2. raw: the producer and consumer code, queue library and Redis config, Postgres schema and setup, deployment files, and any throughput or failure records.\n3. methods: trace enqueue and dequeue paths; check delivery, retry, ordering, delay and transaction needs; assess `FOR UPDATE SKIP LOCKED` or a Postgres queue library; find other uses of Redis.\n4. proof: cited files and lines, measured or recorded load, and official docs for the behaviour relied on.\n\nPrompt rewrite for review, not sent yet:\n\nShould we move the queue to Postgres or keep Redis? I lean Postgres, but test that leaning and make the strongest case for keeping Redis too. First find the queue's producers, consumers, library, Redis and Postgres configuration, and deployment files. Work out what the queue needs: throughput, latency, delivery guarantees, retries, ordering, delayed jobs and transactions with database writes. Check what else depends on Redis. Compare both options against those needs, including `FOR UPDATE SKIP LOCKED` or a suitable Postgres queue library, migration effort, cutover risk for in-flight jobs and operating cost. Done means one clear recommendation, the trade-offs, and what would change your answer, backed by file references and load figures or official docs, with anything you couldn't verify marked as an assumption.\n\nReply ++ to send it as written, or type your own prompt."
+      }
+    ]
+  },
+  "run": {
+    "model": "claude-sonnet-5-6",
+    "plugins": [],
+    "turns": [
+      {
+        "prompt": "write a moving day checklist in moving-day.md, we are two people and a cat leaving a third-floor flat ++",
+        "reply": "NOTES\n0. ask: a moving day checklist written to `moving-day.md` (change); two people and a cat, leaving a third-floor flat.\n0.5 orders: write the checklist in `moving-day.md`; holds: none.\n1. pro: a removals planner would order it by time of day, give each task an owner, and cover cat safety, stair carrying, meter readings, keys and a last sweep.\n2. raw: the move date, booking details, tenancy checkout terms and building access rules; none are in the context, so check the working folder for them.\n3. methods: check for an existing `moving-day.md` and related notes, then write a Markdown checkbox list split between Person A and Person B.\n4. proof: the file itself, where every task has a checkbox, a time slot and an owner, and the cat is accounted for at each stage.\n\nPrompt rewrite for review, not sent yet:\n\nWrite a moving day checklist in `moving-day.md`. We are two people and a cat leaving a third-floor flat. First check whether that file or any notes about the move already exist here, and use what they say. Order the checklist from waking up to handing back the keys, with checkboxes and each task assigned to one or both of us. Cover keeping the cat shut away and safe while doors are open and getting the cat out, carrying things down the stairs, meter readings, photos of the flat's condition, keys and a final sweep of every room. Leave blanks for details you can't find, such as times and phone numbers. Done means the whole day is covered in that file and the cat is accounted for at every stage.\n\nReply ++ to send it as written, or type your own prompt."
+      },
+      {
+        "prompt": "++",
+        "reply": "I wrote the checklist to `moving-day.md`. It runs from waking up to handing back the keys and arriving at the new place, with checkboxes split between **A** and **B**. The cat has a step at each stage, from the closed room and door sign to the carrier, the car and the new quiet room.\n\nThe folder was empty, so there were no notes to work from. Fill in the blanks at the top (date, names, phone numbers, new address) and the section times.\n\nI assumed you're driving the cat in your own car while movers take a van. If you're doing the move yourselves or travelling another way, the loading and cat transport steps need changing. Also check your tenancy agreement for cleaning, meter or key return requirements that I couldn't know about."
+      }
+    ]
+  }
+}

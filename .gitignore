@@ -1,0 +1,5 @@
+node_modules/
+.orca/
+__pycache__/
+.DS_Store
+/handoff.md
