@@ -76,7 +76,9 @@ Claude Sonnet 5.6 in Claude Code 2.1.355 on a Mac, on 2026-12-25, each run a new
 
 Earlier wordings of the text did miss: one failed 2 of 20 marked prompts. With the marker rule broken on purpose, 18 of 20 went wrong, so the check does notice.
 
-**Not tested:** every other agent Orca gives MCP servers to, which are Codex, OpenCode, Copilot, Pi, Amp, Grok, Cursor, Droid and Antigravity, and other Claude models. For Codex, only this much is known: it passes the text to its model in full. Windows is not tested either.
+**In Orca itself** (1.4.322, Claude Opus 5.6, 2026-12-25) each of these was tried once, and went right: a marked prompt in a chat and the `++` after it, a marked prompt in a terminal, a question about `i++` in C++, and mail and a worker brief from another agent that both ended in `++`.
+
+**Not tested:** bot chats in Orca, and every other agent Orca gives MCP servers to, which are Codex, OpenCode, Copilot, Pi, Amp, Grok, Cursor, Droid and Antigravity, and Claude models other than these two. For Codex, only this much is known: it passes the text to its model in full. Windows is not tested either.
 
 ### What it adds to each session
 
@@ -89,7 +91,7 @@ A rewrite is one ordinary reply on top of that.
 
 ### With other `++` tools
 
-If your agent also has a skill that rewrites `++` prompts, you still get one rewrite: 10 of 10 runs with such a skill present. The [Claude Code mod](https://github.com/bdJohnson72/claude-prompt-rewriter) of the same name works in a terminal before the agent sees your message, so there it should act first; the two have not been run together.
+If your agent also has a skill that rewrites `++` prompts, you still get one rewrite: 10 of 10 runs with such a skill present. The [Claude Code mod](https://github.com/bdJohnson72/claude-prompt-rewriter) of the same name works in a terminal before the agent sees your message, so there it acts first: with both on, one terminal prompt gave one rewrite, in the prompt box.
 
 ## What it can reach
 
